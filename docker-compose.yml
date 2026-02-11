@@ -1,8 +1,6 @@
-version: '3.8'
-
 services:
   postgres:
-    image: postgres
+    image: postgres:15
     container_name: postgres-fastapi
     environment:
       POSTGRES_DB: devdb
@@ -17,12 +15,12 @@ services:
     depends_on:
       - postgres
     volumes:
-      # Mount the local app directory to the /code/app directory in the container    
       - ./app:/code/app
+      - ./db:/code/db
     ports:
       - "8080:8080"
     environment:
       - PYTHONUNBUFFERED=1
-      - MODE
-      - DATABASE_URL
-
+      - MODE=DEVELOPMENT
+      - DATABASE_URL=postgresql://devuser:devpassword@postgres:5432/devdb
+    restart: on-failure
